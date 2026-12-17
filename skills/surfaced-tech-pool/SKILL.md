@@ -1,7 +1,7 @@
 ---
 name: surfaced-tech-pool
 description: >
-  Live tech and AI trend radar. Gives your agent the Surfaced trend pool: stories from ~300 newsrooms, tech
+  Live tech and AI trend radar. Gives your agent the Surfaced trend pool: stories from 550+ newsrooms, tech
   media, Hacker News, Product Hunt and GitHub, collected every hour, duplicates merged, ranked by how many
   outlets cover them, engagement and freshness. Use when someone asks what's trending or new in tech/AI,
   what a company did this week, how big or widely covered a story is, what's gaining momentum, what's new
