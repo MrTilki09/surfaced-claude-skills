@@ -5,7 +5,7 @@ trending in tech and AI. Both are free to use from this repository.
 
 | Skill | Where the news comes from | Best for |
 | --- | --- | --- |
-| [`surfaced-tech-pool`](surfaced-tech-pool/) | The Surfaced pool: ~300 sources, collected every hour, already merged and ranked | The deepest coverage, with history going back 30 days |
+| [`surfaced-tech-pool`](surfaced-tech-pool/) | The Surfaced pool: 550+ sources, collected every hour, already merged and ranked | The deepest coverage, with history going back 30 days |
 | [`tech-trend-radar`](tech-trend-radar/) | ~40 public feeds, Google News and Hacker News, read live each time you ask | Working fully on its own, with no service in between |
 
 Both answer the same kinds of questions:
@@ -20,7 +20,7 @@ Both handle English and Turkish news, need no API key or account, and only make 
 
 ## surfaced-tech-pool
 
-Reads the public Surfaced JSON API at `surfaced.com.tr`. Stories from ~300 sources are already merged and
+Reads the public Surfaced JSON API at `surfaced.com.tr`. Stories from 550+ sources are already merged and
 ranked, so answers are fast and outlet counts are high. The script is
 [`scripts/surfaced.py`](surfaced-tech-pool/scripts/surfaced.py) (Python 3, standard library only), and the
 API is described in [`reference/api.md`](surfaced-tech-pool/reference/api.md).
