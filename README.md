@@ -3,13 +3,13 @@
 # Surfaced
 
 **Tech news, surfaced.**
-Every hour, Surfaced reads ~300 tech sources, merges the same story from every outlet into one, and ranks
-what's actually trending. One tab instead of twenty.
+Every hour, Surfaced reads 550+ tech and AI news sources, merges the same story from every outlet into one,
+and ranks what's actually trending. One tab instead of twenty. Free on the web, iPhone and Android.
 
 [**Website**](https://surfaced.com.tr) ·
 [**Live ranking**](https://surfaced.com.tr/pool) ·
 [**iPhone app**](https://apps.apple.com/app/surfaced/id6835483334) ·
-Android: coming soon
+[**Android app**](https://play.google.com/store/apps/details?id=tr.com.developerfox.trendfeed)
 
 ![Surfaced landing page](images/landing.png)
 
@@ -35,7 +35,8 @@ Surfaced does that legwork for you:
   official launch, and how fresh it is.
 - **Built for tech.** Politics, sports and celebrity news are left out by default. Jump straight to AI,
   Launches, Official newsrooms, Show HN, GitHub, Hardware, Mobile, Security, Startups or Türkiye.
-- **English and Turkish.** Sources in both languages, with Turkish-aware text matching (İ/ı, ş, ğ…).
+- **News in 8 languages.** English, Turkish, German, French, Dutch, Japanese, Korean and Chinese sources.
+  Pick the languages you want in settings or at sign-up. The app and site themselves are in English and Turkish.
 - **Always credited.** Headlines and excerpts belong to their publishers. Every story links to the
   original article.
 
@@ -51,14 +52,14 @@ Surfaced does that legwork for you:
 | **GitHub quick view** | Trending repositories with their description, language and stars. |
 | **Free account** | Save stories and turn them into ready-to-post drafts for X, LinkedIn or a blog, in English or Turkish. Sign in with email or Google. |
 
-### App: [Surfaced for iPhone](https://apps.apple.com/app/surfaced/id6835483334)
+### App: Surfaced for [iPhone](https://apps.apple.com/app/surfaced/id6835483334) and [Android](https://play.google.com/store/apps/details?id=tr.com.developerfox.trendfeed)
 
 - **For you, Trending and Latest** feeds, plus "new stories" alerts when the ranking refreshes.
 - **Follow** categories, companies and tags. Stories you've already read sink.
 - **Discover and search** across the last 30 days.
 - **React, comment and save.** Report and block tools keep the comments civil.
+- **Choose your news languages**: any mix of the 8 supported languages.
 - **Push notifications and emails** in your language (English or Turkish).
-- Android is on its way to Google Play.
 
 ### Agent skills: [`skills/`](skills/)
 
@@ -71,7 +72,7 @@ Hacker News. Copy one into `~/.claude/skills/` and ask "what's trending in AI to
 ## How it works
 
 ```
-     ~300 sources                         Surfaced                                you
+     550+ sources                         Surfaced                                you
  ───────────────────     ┌──────────────────────────────────────────┐     ─────────────────
  Company newsrooms       │  Worker (every hour)                     │
  (OpenAI, Google,        │   1. Collect   new items from every feed │
@@ -84,7 +85,7 @@ Hacker News. Copy one into `~/.claude/skills/` and ask "what's trending in AI to
  Mastodon, Lemmy         │               PostgreSQL                 │
  Google Trends           │                     │                    │
  Turkish tech media      │                     ▼                    │      website
-                         │  Web app + JSON API  ────────────────────┼────▶ iPhone app
+                         │  Web app + JSON API  ────────────────────┼────▶ iOS & Android
                          └──────────────────────────────────────────┘      email & push
 ```
 
@@ -170,15 +171,32 @@ The website is built to be found and cited:
 
 ## Roadmap
 
-- [x] Hourly collection from ~300 sources, merging and ranking
-- [x] Public website with filters and quick views
-- [x] Accounts, saved stories and post drafts
+### Shipped
+
+- [x] Hourly collection, merging and ranking (now 550+ sources and 840+ feeds)
+- [x] Public website with filters, quick views and a live ranking
+- [x] Accounts, saved stories and post drafts for X, LinkedIn and blogs
 - [x] iPhone app with follows, comments, reactions and push notifications
+- [x] Android app on [Google Play](https://play.google.com/store/apps/details?id=tr.com.developerfox.trendfeed)
 - [x] Sign in with Google and Apple
-- [x] English and Turkish
+- [x] News in 8 languages: English, Turkish, German, French, Dutch, Japanese, Korean, Chinese
 - [x] Agent skills for Claude Code and other agents
-- [ ] Android app on Google Play
-- [ ] More sources (Reddit, YouTube trending)
+- [x] Collection watchdog: a stalled run is detected and restarted automatically
+
+### Next
+
+- [ ] Reddit and YouTube trending as sources
+- [ ] App and site interface in more languages (today: English and Turkish)
+- [ ] Home-screen widgets for iOS and Android
+- [ ] Daily and weekly email digests tuned to what you follow
+
+### Later
+
+- [ ] Public read-only API for developers
+- [ ] Per-company and per-topic RSS feeds
+- [ ] Story timelines: how a story spread across outlets over time
+
+Have an idea? [Open an issue](../../issues) and it may end up here.
 
 ## Contact
 
