@@ -1,25 +1,99 @@
 <div align="center">
 
-# Surfaced
+# Surfaced Skills: live tech & AI news for Claude Code and AI agents
 
-**Tech news, surfaced.**
-Every hour, Surfaced reads 550+ tech and AI news sources, merges the same story from every outlet into one,
-and ranks what's actually trending. One tab instead of twenty. Free on the web, iPhone and Android.
+**Two free [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) (`SKILL.md`) that let Claude, or any agent that reads skills, answer
+"what's trending in tech and AI right now?" with real, ranked, linked stories instead of out-of-date memory.**
 
-[**Website**](https://surfaced.com.tr) ·
-[**Live ranking**](https://surfaced.com.tr/pool) ·
+![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-D97757)
+![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-blue)
+![Python 3](https://img.shields.io/badge/Python_3-standard_library_only-3776AB)
+![No API key](https://img.shields.io/badge/API_key-not_needed-success)
+
+[**Install**](#install-in-30-seconds) ·
+[**The skills**](#the-two-skills) ·
+[**Example questions**](#what-you-can-ask) ·
+[**Surfaced website**](https://surfaced.com.tr)
+
+</div>
+
+> **This repository is a skill pack.** The [`skills/`](skills/) folder holds two ready-to-use skills for
+> Claude Code and other agents. They're powered by [Surfaced](https://surfaced.com.tr), a tech news
+> aggregator that reads 550+ sources every hour (its app is described [further down](#about-surfaced)).
+> Surfaced's own source code is private; the skills are free and open to use.
+
+## Install in 30 seconds
+
+**Claude Code** (personal skills, available in every project):
+
+```bash
+git clone https://github.com/MrTilki09/surfaced.git
+cp -r surfaced/skills/surfaced-tech-pool ~/.claude/skills/
+cp -r surfaced/skills/tech-trend-radar ~/.claude/skills/
+```
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/MrTilki09/surfaced.git
+Copy-Item -Recurse surfaced\skills\surfaced-tech-pool "$HOME\.claude\skills\"
+Copy-Item -Recurse surfaced\skills\tech-trend-radar "$HOME\.claude\skills\"
+```
+
+For one project only, copy the folders into that project's `.claude/skills/` instead. Then ask Claude
+**"what's trending in AI today?"** and the skill loads by itself.
+
+**Other agents:** any agent that supports the `SKILL.md` format can use the folders as they are. Each skill
+is a `SKILL.md` with instructions, a Python script and reference notes. Agents that can't run scripts can
+follow `tech-trend-radar/reference/sources.md` by hand.
+
+**Requirements:** Python 3 (standard library only, nothing to `pip install`) and internet access. No API
+key, no account, read-only requests.
+
+## The two skills
+
+| Skill | Where the news comes from | Best for |
+| --- | --- | --- |
+| [**`surfaced-tech-pool`**](skills/surfaced-tech-pool/) | The Surfaced pool: 550+ sources, collected every hour, duplicates merged and ranked | The deepest coverage, with 30 days of history |
+| [**`tech-trend-radar`**](skills/tech-trend-radar/) | ~40 company newsrooms and tech outlets, Techmeme, Google News, Product Hunt and Hacker News, read live | Working fully on its own, with no service in between |
+
+Install one or both. They answer the same questions; `surfaced-tech-pool` is faster and covers more
+outlets, `tech-trend-radar` builds its ranking from scratch each time (about 5 seconds a run) and lets
+you add your own feeds in `reference/sources.json`.
+
+## What you can ask
+
+| You ask | The skill gives you |
+| --- | --- |
+| "What's trending in AI today?" | The top stories of the last 24 hours, ranked, each with its sources |
+| "What did NVIDIA do this week?" | Every story about one company |
+| "Is this a big story? Who reported it first?" | How many outlets covered it, and the links to each |
+| "What's taking off right now?" | Stories gaining coverage fastest |
+| "Anything new since this morning?" | Only what appeared since you last checked |
+| "Give me a CSV of this week's AI news." | A file you can open in a spreadsheet |
+
+Answers come only from the sources, with links. The skills tell the agent never to fill gaps with news
+from memory. English and Turkish news are both supported.
+
+You can also run the scripts yourself:
+
+```bash
+python skills/surfaced-tech-pool/scripts/surfaced.py trending --category AI --window 24h --top 10
+python skills/tech-trend-radar/scripts/radar.py trending --category AI
+```
+
+---
+
+# About Surfaced
+
+**Tech news, surfaced.** Every hour, Surfaced reads 550+ tech and AI news sources, merges the same story
+from every outlet into one, and ranks what's actually trending. It's the service behind
+`surfaced-tech-pool`, and it's also a free website and app:
+[**website**](https://surfaced.com.tr) ·
+[**live ranking**](https://surfaced.com.tr/pool) ·
 [**iPhone app**](https://apps.apple.com/app/surfaced/id6835483334) ·
 [**Android app**](https://play.google.com/store/apps/details?id=tr.com.developerfox.trendfeed)
 
 ![Surfaced landing page](images/landing.png)
-
-</div>
-
-> **About this repository.** This is the public overview of Surfaced: what it does, how it works and how
-> it's built. The source code is kept private. Questions, ideas and bug reports are welcome in
-> [Issues](../../issues).
-
----
 
 ## Why Surfaced exists
 
@@ -60,14 +134,6 @@ Surfaced does that legwork for you:
 - **React, comment and save.** Report and block tools keep the comments civil.
 - **Choose your news languages**: any mix of the 8 supported languages.
 - **Push notifications and emails** in your language (English or Turkish).
-
-### Agent skills: [`skills/`](skills/)
-
-Two free skills that give an AI agent (Claude Code, or any agent that reads `SKILL.md`) a live, ranked
-view of tech and AI news:
-[`surfaced-tech-pool`](skills/surfaced-tech-pool/) reads the Surfaced pool, and
-[`tech-trend-radar`](skills/tech-trend-radar/) works on its own from public feeds, Google News and
-Hacker News. Copy one into `~/.claude/skills/` and ask "what's trending in AI today?".
 
 ## How it works
 
@@ -180,11 +246,12 @@ The website is built to be found and cited:
 - [x] Android app on [Google Play](https://play.google.com/store/apps/details?id=tr.com.developerfox.trendfeed)
 - [x] Sign in with Google and Apple
 - [x] News in 8 languages: English, Turkish, German, French, Dutch, Japanese, Korean, Chinese
-- [x] Agent skills for Claude Code and other agents
+- [x] Agent skills for Claude Code and other agents (`surfaced-tech-pool`, `tech-trend-radar`)
 - [x] Collection watchdog: a stalled run is detected and restarted automatically
 
 ### Next
 
+- [ ] Skills: news in all 8 languages, not just English and Turkish
 - [ ] Reddit and YouTube trending as sources
 - [ ] App and site interface in more languages (today: English and Turkish)
 - [ ] Home-screen widgets for iOS and Android
