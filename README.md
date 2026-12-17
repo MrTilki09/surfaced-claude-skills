@@ -27,16 +27,16 @@
 **Claude Code** (personal skills, available in every project):
 
 ```bash
-git clone https://github.com/MrTilki09/surfaced.git
-cp -r surfaced/skills/surfaced-tech-pool ~/.claude/skills/
-cp -r surfaced/skills/tech-trend-radar ~/.claude/skills/
+git clone https://github.com/MrTilki09/surfaced-claude-skills.git
+cp -r surfaced-claude-skills/skills/surfaced-tech-pool ~/.claude/skills/
+cp -r surfaced-claude-skills/skills/tech-trend-radar ~/.claude/skills/
 ```
 
 ```powershell
 # Windows (PowerShell)
-git clone https://github.com/MrTilki09/surfaced.git
-Copy-Item -Recurse surfaced\skills\surfaced-tech-pool "$HOME\.claude\skills\"
-Copy-Item -Recurse surfaced\skills\tech-trend-radar "$HOME\.claude\skills\"
+git clone https://github.com/MrTilki09/surfaced-claude-skills.git
+Copy-Item -Recurse surfaced-claude-skills\skills\surfaced-tech-pool "$HOME\.claude\skills\"
+Copy-Item -Recurse surfaced-claude-skills\skills\tech-trend-radar "$HOME\.claude\skills\"
 ```
 
 For one project only, copy the folders into that project's `.claude/skills/` instead. Then ask Claude
